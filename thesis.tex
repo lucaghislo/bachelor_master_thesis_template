@@ -1,0 +1,55 @@
+\documentclass[12pt, a4paper, twoside, openright]{report}
+\usepackage[absolute,overlay]{textpos}
+\input{settings.tex}
+
+% ============= Document ============= %
+\begin{document}
+
+% =========== Titlepage =========== %
+\includepdf[pages=1]{titlepage/frontespizio_unibg.pdf}
+\blankpage
+\restoregeometry
+
+% ============== Table of Contents ============== %
+\cleardoublepage
+\pagenumbering{roman}
+
+% ToC
+\pagestyle{liststyle}
+\thispagestyle{plain}
+\tableofcontents
+\cleardoublepage
+
+% LoF
+\pagestyle{liststyle}
+\thispagestyle{plain}
+\listoffigures
+\cleardoublepage
+
+% LoT
+\pagestyle{liststyle}
+\thispagestyle{plain}
+\listoftables
+\cleardoublepage
+
+\pagestyle{mainstyle}
+\pagenumbering{arabic}
+
+% ============= Introduction ============= %
+\cleardoublepage
+\chapter*{Introduzione}
+\addcontentsline{toc}{chapter}{Introduzione}
+\markboth{Introduzione}{Introduzione}
+\input{chapters/introduction}
+
+% ============= Chapters ============= %
+\input{chapters/chapter1}
+
+% =========== Bibliography =========== %
+\cleardoublepage
+\pagestyle{liststyle}
+\thispagestyle{plain}
+\bibliographystyle{ieeetr}
+\bibliography{references}
+
+\end{document}
