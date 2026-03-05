@@ -1,3 +1,5 @@
+% Compile with pdflatex -> bibtex -> pdflatex * 2
+
 \documentclass[12pt, a4paper, twoside, openright]{report}
 \usepackage[absolute,overlay]{textpos}
 \input{settings.tex}
@@ -6,7 +8,13 @@
 \begin{document}
 
 % =========== Titlepage =========== %
-\includepdf[pages=1]{titlepage/frontespizio_unibg.pdf}
+% Uncomment the following line to use the title page with the standard UniBG title page (without logo)
+% \includepdf[pages=1]{titlepage/frontespizio_unibg.pdf}
+
+% Uncomment the following line to use the title page with the standard UniBG title page (without logo)
+\input{titlepage/titlepage_EN_logo.tex}
+
+\blankpage
 \blankpage
 \restoregeometry
 
