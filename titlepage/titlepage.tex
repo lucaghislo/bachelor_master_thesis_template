@@ -1,0 +1,37 @@
+% Title page: fields follow the official UniBG template, values come from thesis.tex
+\begin{titlepage}
+\newgeometry{margin=2.5cm}
+\setstretch{1.1}
+\centering
+
+\includegraphics[width=4.5cm]{images/extra/unibg_logo_vector.pdf}\par
+\vspace{1cm}
+{\Large\textsc{Università degli Studi di Bergamo}\par}
+\vspace{0.8cm}
+{\large \Department\par}
+\vspace{0.4cm}
+\DegreeCourse\par
+Classe \DegreeClass\par
+
+\vfill
+{\LARGE\bfseries \ThesisTitle\par}
+\vfill
+
+\begin{minipage}{0.8\textwidth}
+  \begin{minipage}[t]{0.5\linewidth}
+    \raggedright
+    Candidato:\\ \textit{\Candidate}\\[1.2em]
+    Matricola n.~\StudentID
+  \end{minipage}%
+  \begin{minipage}[t]{0.5\linewidth}
+    \raggedright
+    Relatore:\\ \textit{\Advisor}%
+    \ifdefempty{\CoAdvisor}{}{\\[1.2em]Correlatore:\\ \textit{\CoAdvisor}}
+  \end{minipage}
+\end{minipage}
+
+\vspace{2.5cm}
+Anno Accademico \AcademicYear
+
+\restoregeometry
+\end{titlepage}

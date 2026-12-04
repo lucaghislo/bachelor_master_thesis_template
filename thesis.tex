@@ -1,63 +1,49 @@
-% Compile with pdflatex -> bibtex -> pdflatex * 2
+% Compile with latexmk (pdflatex + bibtex, settings in .latexmkrc)
 
-\documentclass[12pt, a4paper, twoside, openright]{report}
-\usepackage[absolute,overlay]{textpos}
-\input{settings.tex}
+\documentclass[12pt, a4paper, twoside, openright]{book}
+
+% ============= Thesis data (title page and PDF metadata) ============= %
+\newcommand{\ThesisTitle}{Titolo della tesi\\su una o più righe}
+\newcommand{\Candidate}{Nome Cognome}
+\newcommand{\StudentID}{123456}
+\newcommand{\Advisor}{Chiar.mo Prof. Nome Cognome}
+\newcommand{\CoAdvisor}{Dott. Nome Cognome}  % leave empty, \newcommand{\CoAdvisor}{}, if there is none
+\newcommand{\Department}{Dipartimento di Ingegneria e Scienze Applicate}
+\newcommand{\DegreeCourse}{Corso di Laurea Magistrale in Ingegneria Elettronica}
+\newcommand{\DegreeClass}{LM-29}
+\newcommand{\AcademicYear}{2025/2026}
+
+\input{settings}
 
 % ============= Document ============= %
 \begin{document}
 
-% =========== Titlepage =========== %
-% Uncomment the following line to use the title page with the standard UniBG title page (without logo)
-% \includepdf[pages=1]{titlepage/frontespizio_unibg.pdf}
+\frontmatter
 
-% Uncomment the following line to use the title page with the standard UniBG title page (without logo)
-\input{titlepage/titlepage_EN_logo.tex}
+% Title page with logo, generated from the data above
+\input{titlepage/titlepage}
+% Or the official UniBG title page, filled in Word and exported to PDF:
+% \includepdf{titlepage/frontespizio_unibg.pdf}
 
-\blankpage
-\blankpage
-\restoregeometry
-
-% ============== Table of Contents ============== %
-\cleardoublepage
-\pagenumbering{roman}
-
-% ToC
-\pagestyle{liststyle}
-\thispagestyle{plain}
 \tableofcontents
-\cleardoublepage
-
-% LoF
-\pagestyle{liststyle}
-\thispagestyle{plain}
 \listoffigures
-\cleardoublepage
-
-% LoT
-\pagestyle{liststyle}
-\thispagestyle{plain}
 \listoftables
-\cleardoublepage
 
-\pagestyle{mainstyle}
-\pagenumbering{arabic}
+\mainmatter
 
-% ============= Introduction ============= %
-\cleardoublepage
-\chapter*{Introduzione}
-\addcontentsline{toc}{chapter}{Introduzione}
-\markboth{Introduzione}{Introduzione}
+\unnumberedchapter{Introduzione}
 \input{chapters/introduction}
 
-% ============= Chapters ============= %
 \input{chapters/chapter1}
 
-% =========== Bibliography =========== %
-\cleardoublepage
-\pagestyle{liststyle}
-\thispagestyle{plain}
-\bibliographystyle{ieeetr}
+\unnumberedchapter{Conclusioni}
+\input{chapters/conclusions}
+
+\appendix
+\input{chapters/appendixA}
+
+\backmatter
+\bibliographystyle{IEEEtran}
 \bibliography{references}
 
 \end{document}

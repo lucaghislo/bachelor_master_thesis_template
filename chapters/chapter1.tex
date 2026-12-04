@@ -1,58 +1,49 @@
-\chapter{Primo capitolo}
+\chapter{Primo capitolo}\label{chap:primo}
 
 \section{Prima sezione}
 
-Questo è il primo capitolo. Nella Figura \ref{fig:ideal_pulse_ac_tp1_8}
-
-Questa è un'equazione:
-
+Questo è il primo capitolo. La \cref{fig:risposta_shaper} mostra un grafico, la \cref{tab:dimensioni} una tabella e la~\eqref{eq:vout} un'equazione:
 \begin{equation}
-    V_{\text{out}}(s) = -\frac{A_0}{\tau_0} \frac{C_1}{C_1 + C_2} \frac{s}{s^2 + 2\xi_0 \omega_0 + \omega_0^2}
-    \label{eq:equazione1}
+    V_{\text{out}}(s) = -\frac{A_0}{\tau_0} \frac{C_1}{C_1 + C_2} \frac{s}{s^2 + 2\xi_0 \omega_0 s + \omega_0^2}
+    \label{eq:vout}
 \end{equation}
 
-\section{Prova di titolo della sezione}
+\section{Seconda sezione}
+
 \lipsum[20]
-\cite{ghislotti_design_2025}
+Un articolo citato~\cite{ghislotti_design_2025}.
 \lipsum[40]
 
 \begin{figure}[t]
     \centering
-    \includegraphics[width=.75\linewidth]{images/immagine.pdf}
-    \caption{Frequency response of the shaper varying the peaking time from \SI{200}{\nano\second} to \SI{1600}{\nano\second}.}
-    \label{fig:ideal_pulse_ac_tp1_8}
+    \includegraphics[width=.75\linewidth]{images/chap1/example_plot.pdf}
+    \caption{Risposta in frequenza dello shaper al variare del tempo di picco da \SI{200}{\nano\second} a \SI{1600}{\nano\second}.}
+    \label{fig:risposta_shaper}
 \end{figure}
-
-\noindent
-Questa è una tabella.
 
 \begin{table}[t]
     \centering
+    \caption{Tipo e dimensioni dei transistori.}
+    \label{tab:dimensioni}
     {\renewcommand{\arraystretch}{1.3}
         \begin{tabular}{cccc}
             \toprule
-            Device & Type     & $W$ (\si{\micro\meter}) & $L$ (\si{\micro\meter}) \\
+            Dispositivo & Tipo     & $W$ (\si{\micro\meter}) & $L$ (\si{\micro\meter}) \\
             \midrule
-            M4     & NMOS     & 5                       & 0.5                     \\
-            M0     & NMOS     & 5                       & 0.5                     \\
-            M65    & LVT PMOS & 20                      & 0.2                     \\
-            M17    & LVT PMOS & 20                      & 0.2                     \\
-            \midrule
-            M1     & NMOS     & 5                       & 0.5                     \\
-            M5     & NMOS     & 5                       & 0.5                     \\
-            M7     & LVT PMOS & 80                      & 0.5                     \\
-            M7B    & LVT PMOS & 80                      & 0.5                     \\
+            M4          & NMOS     & 5                       & 0.5                     \\
+            M0          & NMOS     & 5                       & 0.5                     \\
+            M65         & LVT PMOS & 20                      & 0.2                     \\
+            M17         & LVT PMOS & 20                      & 0.2                     \\
             \bottomrule
         \end{tabular}
     }
-    \caption{Transistors type and dimensions.}
-    \label{tab:transconductor_size}
 \end{table}
 
-\subsection{Prova 2}
-\lipsum[20]
-\cite{manghisoni_x-ray_2025}
-\lipsum[20]
+\subsection{Una sottosezione}
 
-\section{Titolo di prova della sezione}
+\lipsum[20]
+Un secondo articolo~\cite{manghisoni_x-ray_2025}.
+
+\section{Terza sezione}
+
 \lipsum[10]
