@@ -1,47 +1,71 @@
-% Compile with latexmk (pdflatex + bibtex, settings in .latexmkrc)
+% =====================================================================
+%  FILE PRINCIPALE DELLA TESI
+%  Si compila questo file: latexmk thesis.tex (oppure il pulsante
+%  "Compila" di Overleaf, VS Code o TeXstudio).
+% =====================================================================
 
 \documentclass[12pt, a4paper, twoside, openright]{book}
 
-% ============= Thesis data (title page and PDF metadata) ============= %
-\newcommand{\ThesisTitle}{Titolo della tesi\\su una o più righe}
-\newcommand{\Candidate}{Nome Cognome}
-\newcommand{\StudentID}{123456}
-\newcommand{\Advisor}{Chiar.mo Prof. Nome Cognome}
-\newcommand{\CoAdvisor}{Dott. Nome Cognome}  % leave empty, \newcommand{\CoAdvisor}{}, if there is none
-\newcommand{\Department}{Dipartimento di Ingegneria e Scienze Applicate}
-\newcommand{\DegreeCourse}{Corso di Laurea Magistrale in Ingegneria Elettronica}
-\newcommand{\DegreeClass}{LM-29}
-\newcommand{\AcademicYear}{2025/2026}
+% =====================================================================
+%  DATI DELLA TESI
+%  Modifica solo il testo tra le graffe. Questi dati compaiono nel
+%  frontespizio e nelle proprietà del PDF: non serve toccare altri file.
+% =====================================================================
+\newcommand{\Lingua}{italiano}  % italiano oppure inglese
+\newcommand{\Titolo}{Titolo della tesi\\su una o più righe}  % \\ va a capo
+\newcommand{\Candidato}{Nome Cognome}
+\newcommand{\Matricola}{123456}
+\newcommand{\Relatore}{Chiar.mo Prof. Nome Cognome}
+\newcommand{\Correlatore}{Dott. Nome Cognome}  % se non c'è: \newcommand{\Correlatore}{}
+\newcommand{\Dipartimento}{Dipartimento di Ingegneria e Scienze Applicate}
+\newcommand{\CorsoDiLaurea}{Corso di Laurea in Ingegneria Elettronica}
+\newcommand{\Classe}{L-8}
+\newcommand{\AnnoAccademico}{2025/2026}
 
+% Pacchetti, impaginazione e comandi personalizzati
 \input{settings}
 
-% ============= Document ============= %
+% =====================================================================
+%  DOCUMENTO
+% =====================================================================
 \begin{document}
 
+% ---------- Parte iniziale: numeri di pagina romani ----------
 \frontmatter
 
-% Title page with logo, generated from the data above
+% Frontespizio con logo, generato dai dati qui sopra
 \input{titlepage/titlepage}
-% Or the official UniBG title page, filled in Word and exported to PDF:
+% In alternativa il frontespizio ufficiale UniBG compilato in Word ed
+% esportato in PDF (commenta la riga sopra e togli il % qui sotto):
 % \includepdf{titlepage/frontespizio_unibg.pdf}
 
+\input{chapters/abstract}
 \tableofcontents
 \listoffigures
 \listoftables
+\input{chapters/acronyms}
 
+% ---------- Corpo della tesi: numeri di pagina arabi ----------
 \mainmatter
 
-\unnumberedchapter{Introduzione}
+\unnumberedchapter{\NomeIntroduzione}
 \input{chapters/introduction}
 
-\input{chapters/chapter1}
+\input{chapters/01_getting_started}
+\input{chapters/02_text}
+\input{chapters/03_figures}
+\input{chapters/04_tables}
+\input{chapters/05_math}
+\input{chapters/06_references}
 
-\unnumberedchapter{Conclusioni}
+\unnumberedchapter{\NomeConclusioni}
 \input{chapters/conclusions}
 
+% ---------- Appendici: numerate A, B, ... ----------
 \appendix
-\input{chapters/appendixA}
+\input{chapters/appendix_cheatsheet}
 
+% ---------- Bibliografia ----------
 \backmatter
 \bibliographystyle{IEEEtran}
 \bibliography{references}

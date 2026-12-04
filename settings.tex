@@ -1,40 +1,112 @@
-% ================= Language and fonts =================
-\usepackage[T1]{fontenc}
-\usepackage[italian]{babel}  % English thesis: [english]
-\usepackage{newtxtext}
-\usepackage{amsmath}         % before newtxmath
-\usepackage{newtxmath}
-\usepackage{bm}
+% =====================================================================
+%  IMPOSTAZIONI: pacchetti, impaginazione, intestazioni.
+%  Di solito non serve modificare questo file.
+% =====================================================================
 
-% ================= Page layout =================
+% ================= Lingua =================
+% La lingua si sceglie con \Lingua in thesis.tex. Cambia la sillabazione,
+% i nomi automatici (Figura/Figure, Indice/Contents, ...), il separatore
+% decimale e le voci fisse del frontespizio.
+\usepackage{etoolbox}
+\newif\ifinglese
+\ifdefstring{\Lingua}{inglese}{\inglesetrue}{}
+\ifinglese
+  \usepackage[english]{babel}
+  \PassOptionsToPackage{english}{cleveref}
+  \newcommand{\NomeIntroduzione}{Introduction}
+  \newcommand{\NomeConclusioni}{Conclusions}
+  \newcommand{\NomeSommario}{Abstract}
+  \newcommand{\NomeAcronimi}{Acronyms}
+  \newcommand{\NomeUniversita}{University of Bergamo}
+  \newcommand{\NomeClasse}{Degree class}
+  \newcommand{\NomeCandidato}{Candidate}
+  \newcommand{\NomeMatricola}{Student ID:}
+  \newcommand{\NomeRelatore}{Advisor}
+  \newcommand{\NomeCorrelatore}{Co-advisor}
+  \newcommand{\NomeAnnoAccademico}{Academic Year}
+\else
+  \usepackage[italian]{babel}
+  \PassOptionsToPackage{italian}{cleveref}
+  \newcommand{\NomeIntroduzione}{Introduzione}
+  \newcommand{\NomeConclusioni}{Conclusioni}
+  \newcommand{\NomeSommario}{Sommario}
+  \newcommand{\NomeAcronimi}{Acronimi}
+  \newcommand{\NomeUniversita}{Università degli Studi di Bergamo}
+  \newcommand{\NomeClasse}{Classe}
+  \newcommand{\NomeCandidato}{Candidato}
+  \newcommand{\NomeMatricola}{Matricola n.}
+  \newcommand{\NomeRelatore}{Relatore}
+  \newcommand{\NomeCorrelatore}{Correlatore}
+  \newcommand{\NomeAnnoAccademico}{Anno Accademico}
+\fi
+
+% ================= Font =================
+\usepackage[T1]{fontenc}
+\usepackage{csquotes}        % virgolette con \enquote{...}
+\usepackage{newtxtext}       % testo in Times
+\usepackage{amsmath}         % matematica (prima di newtxmath)
+\usepackage{newtxmath}       % matematica in Times
+\usepackage{bm}              % simboli in grassetto: \bm{x}
+
+% ================= Pagina =================
 \usepackage[a4paper, margin=3cm, heightrounded]{geometry}
 \usepackage{setspace}
-\setstretch{1.5}
-\setcounter{secnumdepth}{3}
-\setcounter{tocdepth}{2}
+\setstretch{1.5}             % interlinea
+\raggedbottom                % pagine non stirate in verticale
+\setcounter{secnumdepth}{3}  % numera fino alle subsubsection
+\setcounter{tocdepth}{2}     % indice fino alle subsection
 
-% ================= Figures, tables, units =================
-\usepackage{graphicx}
+% ================= Figure e grafici =================
+\usepackage{graphicx}        % \includegraphics
 \usepackage{caption}
-\usepackage[labelformat=parens, labelsep=quad]{subcaption}
+\usepackage[labelformat=parens, labelsep=quad]{subcaption}  % sottofigure
 \captionsetup{labelfont=bf, labelsep=quad, justification=justified, singlelinecheck=false}
-\usepackage{booktabs}
-\usepackage{multirow}
-\usepackage{makecell}
-\usepackage{siunitx}
-\sisetup{output-decimal-marker={,}}  % decimal comma; remove for an English thesis
-\usepackage[version=4]{mhchem}
 \usepackage{xcolor}
-\usepackage{pdfpages}
-\usepackage{etoolbox}
-\usepackage{lipsum}          % placeholder text only, remove when done
+\usepackage{tikz}            % disegni
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage{pgfplots}        % grafici da dati
+\pgfplotsset{compat=1.18}
+\usepackage[european, straightvoltages]{circuitikz}  % schemi elettrici
 
-% ================= Bibliography, lists in the ToC =================
-\usepackage[nottoc]{tocbibind}
+% ================= Tabelle =================
+\usepackage{booktabs}        % linee \toprule, \midrule, \bottomrule
+\usepackage{multirow}        % celle su più righe
+\usepackage{makecell}        % a capo nelle celle
+\usepackage{tabularx}        % tabelle larghe quanto il testo
+\usepackage{longtable}       % tabelle su più pagine
 
-% ================= Headers / footers =================
+% ================= Unità di misura e chimica =================
+\usepackage{siunitx}         % \qty{10}{\milli\volt}
+\sisetup{per-mode=symbol}    % mV/fC invece di mV fC^-1
+\ifinglese\else\sisetup{output-decimal-marker={,}}\fi  % virgola decimale in italiano
+\usepackage[version=4]{mhchem}       % formule chimiche: \ce{H2O}
+
+% ================= Codice, acronimi, note =================
+\usepackage{listings}        % codice sorgente
+\usepackage[printonlyused]{acronym}  % elenco acronimi, \ac{...}
+\usepackage[textsize=footnotesize, colorinlistoftodos]{todonotes}  % \todo{...}; per la versione finale: [disable]
+\setlength{\marginparwidth}{2.5cm}
+
+% ================= Altro =================
+\usepackage{pdfpages}        % inserire pagine PDF (frontespizio ufficiale)
+\usepackage{lipsum}          % testo segnaposto, da togliere a fine lavoro
+\usepackage[nottoc]{tocbibind}  % bibliografia ed elenchi nell'indice
+
+% ================= Stile del codice =================
+\lstdefinestyle{base}{%
+  basicstyle=\ttfamily\footnotesize, columns=fullflexible, keepspaces,
+  breaklines, showstringspaces=false,
+  commentstyle=\color{gray}\itshape, keywordstyle=\color{blue!60!black},
+  stringstyle=\color{red!60!black},
+  literate={à}{{\`a}}1 {è}{{\`e}}1 {é}{{\'e}}1 {ì}{{\`i}}1 {ò}{{\`o}}1 {ù}{{\`u}}1
+           {È}{{\`E}}1 {°}{{\textdegree}}1 {µ}{{\textmu}}1}
+\lstdefinestyle{latex}{style=base, language=[LaTeX]TeX, texcsstyle=*\color{blue!60!black}}
+\lstdefinestyle{python}{style=base, language=Python}
+\lstset{style=base}
+
+% ================= Intestazioni e piè di pagina =================
 \usepackage{fancyhdr}
-\usepackage{emptypage}       % blank pages without header and page number
+\usepackage{emptypage}       % pagine bianche senza intestazione
 \setlength{\headheight}{15pt}
 
 \makeatletter
@@ -50,21 +122,37 @@
   \fancyfoot[C]{\thepage}%
   \renewcommand{\headrulewidth}{0.4pt}%
   \renewcommand{\footrulewidth}{0.4pt}}
-\fancypagestyle{plain}{%      first page of each chapter
+\fancypagestyle{plain}{%      prima pagina di ogni capitolo
   \fancyhf{}%
   \fancyfoot[C]{\thepage}%
   \renewcommand{\headrulewidth}{0pt}%
   \renewcommand{\footrulewidth}{0.4pt}}
 \pagestyle{fancy}
 
-% Unnumbered chapter listed in the ToC, with its name in the header
+% Capitolo non numerato ma presente nell'indice e nell'intestazione
 \newcommand{\unnumberedchapter}[1]{%
   \cleardoublepage\phantomsection
   \addcontentsline{toc}{chapter}{#1}%
   \chapter*{#1}\markboth{#1}{#1}}
 
-% ================= Hyperlinks (load last) =================
+% ================= Collegamenti (da caricare per ultimi) =================
 \usepackage[hidelinks]{hyperref}
-\usepackage[italian, capitalise, noabbrev, nameinlink]{cleveref}  % English thesis: [english, ...]
+\usepackage[capitalise, noabbrev, nameinlink]{cleveref}  % \cref{...}: Figura 1.1, Tabella 2.3, ...
 \pdfstringdefDisableCommands{\def\\{ }}
-\hypersetup{pdftitle={\ThesisTitle}, pdfauthor={\Candidate}}
+\hypersetup{pdftitle={\Titolo}, pdfauthor={\Candidato}}
+
+% =====================================================================
+%  SOLO PER LA GUIDA: riquadri con codice e risultato.
+%  Quando scrivi la tua tesi puoi cancellare da qui alla fine del file.
+% =====================================================================
+\usepackage[most]{tcolorbox}
+\tcbset{guida/.style={enhanced, breakable, colback=gray!4, colframe=gray!45,
+  boxrule=0.5pt, arc=1mm, left=2mm, right=2mm,
+  segmentation style={dashed, gray!60},
+  before upper={\setstretch{1}}, before lower={\setstretch{1.2}}}}
+% Codice sopra, risultato sotto
+\newtcblisting{esempio}{guida, listing and text, listing options={style=latex}}
+% Solo codice
+\newtcblisting{codice}{guida, listing only, listing options={style=latex}}
+% Nome di un comando nel testo: \cs{section} scrive \section
+\newcommand{\cs}[1]{\texttt{\textbackslash#1}}

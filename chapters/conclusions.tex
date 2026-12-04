@@ -1,3 +1,13 @@
-Questo capitolo riassume i risultati e i possibili sviluppi.
+% Le conclusioni riassumono i risultati e indicano i possibili sviluppi.
+% Qui una lista di controlli da fare prima di consegnare.
 
-\lipsum[3-4]
+Prima di consegnare la tesi conviene fare qualche controllo.
+\begin{enumerate}
+    \item Il documento compila senza errori. I warning si leggono nel file \texttt{thesis.log} o nel pannello dei messaggi dell'editor.
+    \item Nel PDF non compare \texttt{??}: vuol dire che un \cs{ref}, un \cs{cref} o un \cs{cite} punta a un'etichetta che non esiste. Controlla il nome dell'etichetta e ricompila.
+    \item Ogni figura e ogni tabella è citata nel testo e ha una didascalia che si capisce anche da sola.
+    \item Le unità di misura sono scritte tutte con \texttt{siunitx}, quindi in modo uniforme.
+    \item Non ci sono note \cs{todo} rimaste e il testo segnaposto (\cs{lipsum}) è stato tolto. Per nascondere tutte le note in un colpo, in \texttt{settings.tex} si carica \texttt{todonotes} con l'opzione \texttt{[disable]}.
+    \item I dati del frontespizio sono corretti e coincidono con quelli richiesti dalla segreteria.
+    \item Se la tesi va stampata fronte e retro, i capitoli iniziano sulla pagina di destra: il template lo fa già, lasciando bianca la pagina prima quando serve.
+\end{enumerate}

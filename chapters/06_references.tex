@@ -1,0 +1,97 @@
+\chapter{Riferimenti, bibliografia e altro}\label{chap:riferimenti}
+
+\section{Riferimenti incrociati}
+
+Ogni capitolo, sezione, figura, tabella o equazione a cui ci si vuole riferire riceve un'etichetta con \cs{label}\texttt{\{...\}}. Nel testo la si richiama con \cs{cref}, che scrive da solo il tipo di oggetto e il numero, e nel PDF diventa un collegamento cliccabile. All'inizio di una frase si usa \cs{Cref}.
+
+\begin{esempio}
+La \cref{fig:csa} mostra lo schema, i valori sono nella \cref{tab:transistori}
+e il modello è nella~\eqref{eq:shaper} del \cref{chap:matematica}.
+\Cref{fig:filtro} riassume le misure, a pagina~\pageref{fig:filtro}.
+\end{esempio}
+
+\noindent Conviene dare alle etichette un prefisso che dica di cosa si tratta: \texttt{chap:}, \texttt{sec:}, \texttt{fig:}, \texttt{tab:}, \texttt{eq:}. Dopo aver aggiunto un'etichetta serve una compilazione in più; fino ad allora al suo posto compare \texttt{??}.
+
+\section{Bibliografia}
+
+La bibliografia si scrive nel file \texttt{references.bib}, una voce per ogni fonte. Ogni voce ha una \emph{chiave} (la prima parola dopo la graffa) che si usa nel testo con \cs{cite}. Nella bibliografia finale compaiono solo le fonti citate, numerate nell'ordine in cui compaiono e formattate in stile IEEE.
+
+\begin{esempio}
+I rivelatori a semiconduttore sono descritti in~\cite{spieler_semiconductor_2005},
+quelli a radiazione in generale in~\cite{knoll_radiation_2010}.
+Si possono citare più fonti insieme~\cite{ghislotti_design_2025, manghisoni_x-ray_2025}.
+Per \LaTeX{} si vedano~\cite{lamport_latex_1994, latex_project}.
+\end{esempio}
+
+\noindent Le voci più comuni sono articoli di rivista, libri, articoli di conferenza, tesi e siti web:
+
+\begin{codice}
+@article{chiave_articolo,
+  author  = {Rossi, Mario and Bianchi, Anna},
+  title   = {Titolo dell'articolo},
+  journal = {Nome della rivista},
+  volume  = {12}, number = {3}, pages = {100--110}, year = {2024},
+  doi     = {10.xxxx/xxxxx},
+}
+@book{chiave_libro,
+  author = {Cognome, Nome}, title = {Titolo del libro},
+  publisher = {Editore}, address = {Città}, year = {2020}, edition = {2nd},
+}
+@inproceedings{chiave_conferenza,
+  author = {Cognome, Nome}, title = {Titolo},
+  booktitle = {Nome della conferenza}, pages = {1--4}, year = {2023},
+}
+@mastersthesis{chiave_tesi,
+  author = {Cognome, Nome}, title = {Titolo della tesi},
+  school = {Università degli Studi di Bergamo}, year = {2022},
+}
+@misc{chiave_sito,
+  author = {Autore o ente}, title = {Titolo della pagina},
+  howpublished = {\url{https://www.esempio.it}}, note = {Consultato il 1 marzo 2025},
+}
+\end{codice}
+
+Non serve scrivere le voci a mano. Google Scholar (icona \enquote{Cita}, poi \enquote{BibTeX}), le pagine degli articoli di IEEE, Elsevier e degli altri editori, e programmi come Zotero esportano le voci già pronte da incollare nel file \texttt{.bib}. Conviene sempre ricontrollarle: spesso mancano campi o le maiuscole del titolo sono sbagliate. Le parole che devono restare maiuscole, come sigle e nomi propri, vanno tra graffe: \texttt{title = \{The \{GAPS\} experiment\}}.
+
+\section{Acronimi}
+
+Le sigle si definiscono una volta sola in \texttt{chapters/acronyms.tex} e nel testo si scrivono con \cs{ac}\texttt{\{SIGLA\}}: la prima volta compaiono per esteso con la sigla tra parentesi, dopo solo come sigla. Nell'elenco degli acronimi all'inizio della tesi compaiono solo quelle usate.
+
+\begin{esempio}
+Il chip è un \ac{ASIC} realizzato in tecnologia \ac{CMOS}.
+Ogni \ac{ASIC} contiene un convertitore \ac{ADC}.
+Forma lunga: \acl{ADC}. Solo la sigla: \acs{ADC}. Plurale: \acp{ASIC}.
+\end{esempio}
+
+\section{Collegamenti}
+
+\begin{esempio}
+Indirizzo scritto per intero: \url{https://www.overleaf.com/learn}.
+Testo cliccabile: la \href{https://ctan.org}{raccolta dei pacchetti CTAN}.
+\end{esempio}
+
+\section{Codice sorgente}
+
+Il codice si inserisce con l'ambiente \texttt{lstlisting}, scegliendo il linguaggio per la colorazione. Per includere un file intero:
+
+\begin{codice}
+\lstinputlisting[style=python]{codice/script.py}
+\end{codice}
+
+\begin{codice}
+\begin{lstlisting}[style=python, caption={Calcolo del guadagno.}, label={lst:guadagno}]
+import numpy as np
+v_out = np.array([12.1, 24.3, 36.0])   # mV
+q_in = np.array([0.25, 0.5, 0.75])     # fC
+gain = np.polyfit(q_in, v_out, 1)[0]   # mV/fC
+print(f"Guadagno: {gain:.1f} mV/fC")
+\end{lstlisting}
+\end{codice}
+
+\begin{lstlisting}[style=python, caption={Calcolo del guadagno.}, label={lst:guadagno}]
+import numpy as np
+v_out = np.array([12.1, 24.3, 36.0])   # mV
+q_in = np.array([0.25, 0.5, 0.75])     # fC
+gain = np.polyfit(q_in, v_out, 1)[0]   # mV/fC
+print(f"Guadagno: {gain:.1f} mV/fC")
+\end{lstlisting}

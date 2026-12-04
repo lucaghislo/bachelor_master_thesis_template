@@ -1,45 +1,43 @@
-# LaTeX Thesis Template (Bachelor's and Master's degree)
+# Template di tesi triennale e magistrale in LaTeX
 
-LaTeX template for Bachelor's and Master's theses at the Università degli Studi di Bergamo (UniBG), easy to adapt to any other university.
+Template per tesi triennali e magistrali all'Università degli Studi di Bergamo, pensato anche come guida per chi usa LaTeX per la prima volta. Il PDF compilato (`thesis.pdf`) è una tesi completa e, insieme, un manuale: ogni capitolo mostra un elemento tipico di una tesi con il codice che lo produce.
 
-## Features
+## Cosa contiene la guida
 
-- `book` class, 12 pt, A4, two-sided (`openright`), 3 cm margins, 1.5 line spacing
-- Title page generated from a few fields in `thesis.tex` (same fields as the official UniBG title page), or the official UniBG PDF title page included as is
-- Times text and math (`newtx`), `siunitx`, `booktabs`, `subcaption`, `cleveref`
-- Headers with chapter and section, ToC, list of figures and list of tables
-- IEEE bibliography style (`IEEEtran`) with BibTeX
-- Italian by default, English in three lines (see below)
+- **Primi passi**: Overleaf o installazione locale, file del progetto, dati del frontespizio, compilazione, regole di base
+- **Testo**: capitoli e sezioni, paragrafi, stili, elenchi, note a piè di pagina, caratteri speciali, note `\todo`
+- **Figure e grafici**: figure singole, sottofigure, immagini PNG, grafici da Python, grafici `pgfplots` da file CSV, schemi a blocchi TikZ, schemi elettrici `circuitikz`
+- **Tabelle**: `booktabs`, numeri allineati con `siunitx`, celle unite, `tabularx`, `longtable`
+- **Matematica**: formule nel testo e numerate, `align`, sistemi, matrici, unità di misura, formule chimiche
+- **Riferimenti e altro**: `\cref`, bibliografia BibTeX, acronimi, collegamenti, codice sorgente
+- **Appendice**: tabella riassuntiva dei comandi ed errori frequenti
 
-## Structure
+## Struttura
 
 ```text
-├── thesis.tex            # main file: thesis data and document structure
-├── settings.tex          # packages, layout, headers
-├── references.bib        # bibliography
-├── .latexmkrc            # build settings for latexmk
-├── chapters/             # introduction, chapters, conclusions, appendices
-├── images/               # figures (images/chap1/, ...) and the UniBG logo (images/extra/)
-└── titlepage/
-    ├── titlepage.tex           # generated title page with logo
-    └── frontespizio_unibg.*    # official UniBG title page (Word and PDF)
+├── thesis.tex        # file principale: dati della tesi e ordine dei capitoli
+├── settings.tex      # pacchetti e impaginazione
+├── references.bib    # bibliografia
+├── .latexmkrc        # impostazioni di compilazione per latexmk
+├── chapters/         # un file per capitolo, sommario, acronimi, appendice
+├── images/           # figure e logo UniBG (images/extra/)
+├── data/             # dati CSV per i grafici pgfplots
+└── titlepage/        # frontespizio generato e frontespizio ufficiale UniBG (Word e PDF)
 ```
 
-## Compile
+## Come si usa
 
-```bash
-latexmk thesis.tex
+1. **Overleaf**: nuovo progetto, carica lo zip del repository, compila. **In locale**: TeX Live o MiKTeX, poi `latexmk thesis.tex` (VS Code con LaTeX Workshop e TeXstudio lo fanno con un pulsante).
+2. Scrivi i dati della tesi in cima a `thesis.tex`: lingua, titolo, candidato, matricola, relatore, correlatore, dipartimento, corso di laurea, classe, anno accademico. Il frontespizio e le proprietà del PDF li leggono da lì.
+3. Sostituisci i capitoli della guida con i tuoi, un file per capitolo in `chapters/`, e aggiornane l'elenco in `thesis.tex`.
+4. Quando non servono più gli esempi, cancella in fondo a `settings.tex` la parte marcata "SOLO PER LA GUIDA".
+
+## Italiano o inglese
+
+La lingua si sceglie con una riga in `thesis.tex`:
+
+```latex
+\newcommand{\Lingua}{italiano}  % italiano oppure inglese
 ```
 
-`latexmk` runs pdflatex and bibtex as many times as needed. In VS Code (LaTeX Workshop), TeXstudio and Overleaf this is the default build.
-
-## Use
-
-1. Fill in the thesis data at the top of `thesis.tex` (title, candidate, advisors, degree course, academic year). Leave `\CoAdvisor` empty if there is no co-advisor.
-2. To use the official UniBG title page instead, fill `titlepage/frontespizio_unibg.doc` in Word, export it to `titlepage/frontespizio_unibg.pdf` and swap the two title page lines in `thesis.tex`.
-3. Write the chapters in `chapters/` and add them to `thesis.tex` with `\input{chapters/...}`. Unnumbered chapters listed in the ToC (introduction, conclusions) use `\unnumberedchapter{Title}`.
-4. Refer to figures, tables and chapters with `\cref{...}`, which writes "Figura 1.1", "Tabella 2.3", and so on.
-
-## English thesis
-
-In `settings.tex`: `babel` with `[english]`, `cleveref` with `[english, ...]`, and remove the `\sisetup{output-decimal-marker={,}}` line. Translate the labels in `titlepage/titlepage.tex` (Candidate, Advisor, ...).
+Cambiano la sillabazione, i nomi automatici (Figura/Figure, Indice/Contents, Capitolo/Chapter), i riferimenti di `\cref`, il separatore decimale dei numeri, le voci del frontespizio e i titoli di introduzione, conclusioni, sommario e acronimi.

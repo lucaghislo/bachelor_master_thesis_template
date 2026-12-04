@@ -1,0 +1,104 @@
+\chapter{Scrivere il testo}\label{chap:testo}
+
+\section{Capitoli e sezioni}
+
+La struttura della tesi si costruisce con pochi comandi. \LaTeX{} numera tutto da solo e costruisce l'indice.
+
+\begin{codice}
+\chapter{Titolo del capitolo}         % 1
+\section{Titolo della sezione}        % 1.1
+\subsection{Titolo della sottosezione}  % 1.1.1
+\subsubsection{Livello più basso}     % 1.1.1.1, non va nell'indice
+\paragraph{Paragrafo con titolo} Il testo continua sulla stessa riga.
+\end{codice}
+
+Con l'asterisco, per esempio \cs{section*}\texttt{\{...\}}, il titolo non viene numerato e non va nell'indice. Per i capitoli non numerati che devono comparire nell'indice, come introduzione e conclusioni, il template ha il comando \cs{unnumberedchapter}\texttt{\{Titolo\}}.
+
+\subsection{Una sottosezione}
+
+Questa è una sottosezione di esempio.
+
+\subsubsection{Una sotto-sottosezione}
+
+E questa è il livello più basso numerato.
+
+\paragraph{Paragrafo con titolo} Il titolo in grassetto apre il paragrafo e il testo continua sulla stessa riga.
+
+\section{Paragrafi e a capo}
+
+Un paragrafo nuovo si ottiene lasciando una riga vuota nel codice. Il comando \texttt{\textbackslash\textbackslash} va a capo senza iniziare un paragrafo, ma nel testo normale non si usa quasi mai: \LaTeX{} sceglie da solo dove andare a capo e dove dividere le parole in sillabe.
+
+\begin{esempio}
+Primo paragrafo. Il rientro della prima riga
+si vede solo dal secondo paragrafo in poi.
+
+Secondo paragrafo, con rientro.
+
+\noindent Terzo paragrafo, senza rientro grazie a \noindent.
+\end{esempio}
+
+\section{Stili del testo}
+
+\begin{esempio}
+Testo in \textbf{grassetto}, in \textit{corsivo}, \emph{enfatizzato}
+e \underline{sottolineato}. Testo \texttt{a spaziatura fissa},
+in \textsc{maiuscoletto}, {\small più piccolo} e {\large più grande}.
+Le \enquote{virgolette} si scrivono con \enquote.
+\end{esempio}
+
+Per evidenziare una parola nel testo si usa \cs{emph}: in un paragrafo normale produce il corsivo, dentro un testo già in corsivo torna al tondo. Il grassetto si usa poco, al massimo per le definizioni.
+
+\section{Elenchi}
+
+Ci sono tre tipi di elenco: puntato (\texttt{itemize}), numerato (\texttt{enumerate}) e descrittivo (\texttt{description}). Si possono annidare uno dentro l'altro.
+
+\begin{esempio}
+\begin{itemize}
+    \item primo punto;
+    \item secondo punto, con un elenco annidato:
+    \begin{enumerate}
+        \item prima voce numerata;
+        \item seconda voce numerata.
+    \end{enumerate}
+\end{itemize}
+\begin{description}
+    \item[CSA] amplificatore di carica;
+    \item[Shaper] filtro che dà forma all'impulso.
+\end{description}
+\end{esempio}
+
+\section{Note a piè di pagina}
+
+Le note si scrivono con \cs{footnote}\texttt{\{...\}} subito dopo la parola a cui si riferiscono, senza spazio prima. Il numero e la posizione in fondo alla pagina sono automatici.\footnote{Questa è una nota a piè di pagina. Conviene usarle con parsimonia.}
+
+\begin{codice}
+Le note sono automatiche.\footnote{Questa è una nota a piè di pagina.}
+\end{codice}
+
+\section{Caratteri speciali}\label{sec:speciali}
+
+Alcuni caratteri hanno un significato particolare in \LaTeX{} e per scriverli nel testo serve un \texttt{\textbackslash} davanti.
+
+\begin{esempio}
+\% \& \$ \# \_ \{ \} \textbackslash{} \textasciitilde{} \textasciicircum{}
+\end{esempio}
+
+Le lettere accentate si scrivono direttamente (à, è, é, ì, ò, ù). Per la \enquote{E} maiuscola accentata si scrive È oppure \texttt{\textbackslash`E}. Gli spazi non divisibili si mettono con \texttt{\textasciitilde}: per esempio \texttt{Figura\textasciitilde 1} impedisce che il numero finisca da solo a inizio riga. Con \cs{cref}, spiegato nel \cref{chap:riferimenti}, non serve: lo fa già.
+
+\section{Spazio verticale e pagine}
+
+Di solito non si aggiunge spazio a mano: le distanze tra titoli, paragrafi e figure sono già curate. Quando serve davvero:
+
+\begin{codice}
+\vspace{1cm}     % spazio verticale
+\newpage         % nuova pagina
+\cleardoublepage % nuova pagina dispari (a destra), utile in stampa fronte e retro
+\end{codice}
+
+\section{Note per il relatore}
+
+Durante la scrittura è comodo lasciare promemoria nel testo con \cs{todo}\texttt{\{...\}}. Compaiono nel margine\todo{Esempio di nota: da rivedere.} e si possono nascondere tutti insieme caricando il pacchetto \texttt{todonotes} con l'opzione \texttt{[disable]} in \texttt{settings.tex}.
+
+\begin{codice}
+Questa frase è da rivedere.\todo{Controllare il valore misurato.}
+\end{codice}

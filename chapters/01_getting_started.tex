@@ -1,0 +1,79 @@
+\chapter{Primi passi}\label{chap:primi_passi}
+
+\section{Cosa serve}
+
+Per compilare una tesi in \LaTeX{} ci sono due strade.
+\begin{description}
+    \item[Overleaf] (\url{https://www.overleaf.com}) funziona nel browser e non richiede installazioni. Si crea un nuovo progetto, si carica lo zip di questo template e si preme \enquote{Recompile}. È la scelta più semplice per iniziare e permette al relatore di leggere e commentare.
+    \item[Installazione locale] Una distribuzione \LaTeX{} (TeX Live su Windows, Linux e macOS, oppure MiKTeX su Windows) e un editor come Visual Studio Code con l'estensione LaTeX Workshop, oppure TeXstudio. Con una distribuzione completa non serve installare altro.
+\end{description}
+
+\section{I file del progetto}\label{sec:file}
+
+Una tesi in \LaTeX{} è divisa in più file, così ogni capitolo resta corto e facile da trovare.
+
+\begin{codice}
+thesis.tex          % file principale: dati della tesi e ordine dei capitoli
+settings.tex        % pacchetti e impaginazione (di solito non si tocca)
+references.bib      % bibliografia
+chapters/           % un file per capitolo
+images/             % figure (PDF, PNG, JPG)
+data/               % dati per i grafici (CSV)
+titlepage/          % frontespizio
+\end{codice}
+
+Si compila sempre \texttt{thesis.tex}. Gli altri file vengono inclusi con \cs{input}: per aggiungere un capitolo si crea un file in \texttt{chapters/} e lo si aggiunge a \texttt{thesis.tex} nel punto giusto.
+
+\begin{codice}
+\input{chapters/07_risultati}
+\end{codice}
+
+\section{I dati del frontespizio}\label{sec:dati}
+
+Titolo, nome, matricola, relatore e corso di laurea si scrivono una volta sola, in cima a \texttt{thesis.tex}. Il frontespizio e le proprietà del PDF li leggono da lì, quindi il file del frontespizio non va mai modificato.
+
+\begin{codice}
+\newcommand{\Lingua}{italiano}  % italiano oppure inglese
+\newcommand{\Titolo}{Titolo della tesi\\su una o più righe}
+\newcommand{\Candidato}{Nome Cognome}
+\newcommand{\Matricola}{123456}
+\newcommand{\Relatore}{Chiar.mo Prof. Nome Cognome}
+\newcommand{\Correlatore}{}   % vuoto: la voce sparisce dal frontespizio
+\end{codice}
+
+La prima riga, \cs{Lingua}, sceglie la lingua della tesi: \texttt{italiano} oppure \texttt{inglese}. Cambiano la sillabazione, i nomi che \LaTeX{} scrive da solo (\enquote{Figura} o \enquote{Figure}, \enquote{Indice} o \enquote{Contents}, \enquote{Capitolo} o \enquote{Chapter}), il separatore decimale dei numeri (virgola o punto), le voci fisse del frontespizio e i titoli di introduzione, conclusioni, sommario e acronimi. Il resto del testo, ovviamente, lo scrivi tu nella lingua scelta.
+
+Se la segreteria chiede il frontespizio ufficiale, si compila il file Word in \texttt{titlepage/}, lo si esporta in PDF e in \texttt{thesis.tex} si usa la riga con \cs{includepdf} al posto di quella con \cs{input}.
+
+\section{Compilare}
+
+La compilazione trasforma i file \texttt{.tex} nel PDF. Servono più passaggi (\texttt{pdflatex}, poi \texttt{bibtex} per la bibliografia, poi ancora \texttt{pdflatex}) perché indice e riferimenti si risolvono solo al secondo giro. Il programma \texttt{latexmk} li esegue tutti nell'ordine giusto:
+
+\begin{codice}
+latexmk thesis.tex
+\end{codice}
+
+Overleaf, Visual Studio Code e TeXstudio lo fanno da soli quando si preme il pulsante di compilazione.
+
+\section{Come è fatto un file \texttt{.tex}}
+
+Un documento \LaTeX{} ha due parti: il \emph{preambolo}, prima di \cs{begin}\texttt{\{document\}}, dove si caricano i pacchetti e si definiscono le impostazioni, e il \emph{corpo}, tra \cs{begin}\texttt{\{document\}} e \cs{end}\texttt{\{document\}}, con il contenuto. In questo template il preambolo sta quasi tutto in \texttt{settings.tex}.
+
+Le regole di base sono poche:
+\begin{itemize}
+    \item i comandi iniziano con \texttt{\textbackslash}, gli argomenti obbligatori vanno tra graffe \texttt{\{\}}, quelli facoltativi tra quadre \texttt{[]};
+    \item gli \emph{ambienti} sono blocchi di testo che si aprono con \cs{begin}\texttt{\{nome\}}, dove \texttt{nome} indica il tipo di blocco, e si chiudono con \cs{end}\texttt{\{nome\}};
+    \item tutto ciò che segue \texttt{\%} su una riga è un commento e non compare nel PDF;
+    \item una riga vuota separa due paragrafi; un solo a capo nel codice non conta.
+\end{itemize}
+
+\begin{esempio}
+Questa frase continua
+anche se nel codice va a capo. % commento invisibile
+
+Una riga vuota inizia un nuovo paragrafo.
+\end{esempio}
+
+\section{Quando qualcosa non va}
+
+Se la compilazione si ferma, l'editor mostra il messaggio d'errore con il numero di riga. Gli errori più comuni sono pochi: una graffa non chiusa, un ambiente aperto e non chiuso, un carattere speciale come \texttt{\%}, \texttt{\&} o \texttt{\_} scritto senza \texttt{\textbackslash} davanti (\cref{sec:speciali}), un file di figura con il nome sbagliato. L'\cref{app:comandi} ne elenca altri con la soluzione.

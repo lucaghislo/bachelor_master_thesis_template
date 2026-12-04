@@ -1,4 +1,4 @@
-% Title page: fields follow the official UniBG template, values come from thesis.tex
+% Frontespizio con i campi di quello ufficiale UniBG, i valori vengono dai dati in thesis.tex
 \begin{titlepage}
 \newgeometry{margin=2.5cm}
 \setstretch{1.1}
@@ -6,32 +6,32 @@
 
 \includegraphics[width=4.5cm]{images/extra/unibg_logo_vector.pdf}\par
 \vspace{1cm}
-{\Large\textsc{Università degli Studi di Bergamo}\par}
+{\Large\textsc{\NomeUniversita}\par}
 \vspace{0.8cm}
-{\large \Department\par}
+{\large \Dipartimento\par}
 \vspace{0.4cm}
-\DegreeCourse\par
-Classe \DegreeClass\par
+\CorsoDiLaurea\par
+\NomeClasse\ \Classe\par
 
 \vfill
-{\LARGE\bfseries \ThesisTitle\par}
+{\LARGE\bfseries \Titolo\par}
 \vfill
 
 \begin{minipage}{0.8\textwidth}
   \begin{minipage}[t]{0.5\linewidth}
     \raggedright
-    Candidato:\\ \textit{\Candidate}\\[1.2em]
-    Matricola n.~\StudentID
+    \NomeCandidato:\\ \textit{\Candidato}\\[1.2em]
+    \NomeMatricola~\Matricola
   \end{minipage}%
   \begin{minipage}[t]{0.5\linewidth}
     \raggedright
-    Relatore:\\ \textit{\Advisor}%
-    \ifdefempty{\CoAdvisor}{}{\\[1.2em]Correlatore:\\ \textit{\CoAdvisor}}
+    \NomeRelatore:\\ \textit{\Relatore}%
+    \ifdefempty{\Correlatore}{}{\\[1.2em]\NomeCorrelatore:\\ \textit{\Correlatore}}
   \end{minipage}
 \end{minipage}
 
 \vspace{2.5cm}
-Anno Accademico \AcademicYear
+\NomeAnnoAccademico\ \AnnoAccademico
 
 \restoregeometry
 \end{titlepage}
