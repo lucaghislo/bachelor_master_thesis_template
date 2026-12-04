@@ -41,7 +41,3 @@ La lingua si sceglie con una riga in `thesis.tex`:
 ```
 
 Cambiano la sillabazione, i nomi automatici (Figura/Figure, Indice/Contents, Capitolo/Chapter), i riferimenti di `\cref`, il separatore decimale dei numeri, le voci del frontespizio e i titoli di introduzione, conclusioni, sommario e acronimi.
-
-## Autore
-
-Template realizzato da Luca Ghislotti (Università degli Studi di Bergamo, luca.ghislotti@unibg.it). L'ultima pagina di ogni tesi riporta questo riferimento.
