@@ -1,0 +1,16 @@
+% Ultima pagina (retro di copertina): autore del template.
+% Lasciala alla fine della tesi.
+\clearpage
+\ifodd\value{page}\null\thispagestyle{empty}\clearpage\fi  % la pagina finale è pari (retro)
+\thispagestyle{empty}
+\begingroup
+\setstretch{1}
+\vspace*{\fill}
+\begin{center}
+    \footnotesize
+    \NomeTemplate\\[0.2em]
+    Luca Ghislotti, \NomeUniversita\\[0.2em]
+    \href{mailto:luca.ghislotti@unibg.it}{luca.ghislotti@unibg.it}\quad
+    {\urlstyle{same}\url{https://github.com/lucaghislo/bachelor_master_thesis_template}}
+\end{center}
+\endgroup

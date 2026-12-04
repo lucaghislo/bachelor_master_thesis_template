@@ -1,0 +1,213 @@
+\chapter{Figure e grafici}\label{chap:figure}
+
+\section{Una figura}
+
+Le figure si mettono nell'ambiente \texttt{figure}. \LaTeX{} lo tratta come un oggetto \emph{flottante}: lo sposta in cima o in fondo alla pagina, o nella pagina dopo, dove sta meglio. Per questo nel testo non si scrive \enquote{la figura qui sotto} ma \enquote{la \cref{fig:risposta}}, con un riferimento che \LaTeX{} riempie da solo.
+
+\begin{codice}
+\begin{figure}[t]   % t = in cima alla pagina (b = in fondo, p = pagina di sole figure)
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/risposta_shaper.pdf}
+    \caption{Risposta dello shaper al variare del tempo di picco.}
+    \label{fig:risposta}
+\end{figure}
+\end{codice}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/risposta_shaper.pdf}
+    \caption{Risposta dello shaper al variare del tempo di picco da \qty{200}{\nano\second} a \qty{1600}{\nano\second}.}
+    \label{fig:risposta}
+\end{figure}
+
+Alcune regole:
+\begin{itemize}
+    \item \cs{caption} va \emph{prima} di \cs{label}, altrimenti il riferimento punta al numero sbagliato;
+    \item la larghezza si dà in proporzione alla riga con \texttt{width=0.75\textbackslash linewidth}, così la figura non esce mai dai margini;
+    \item l'estensione del file si può omettere; il percorso parte dalla cartella di \texttt{thesis.tex};
+    \item per grafici e schemi conviene il formato PDF, che è vettoriale e resta nitido a qualsiasi ingrandimento. Le foto vanno bene in PNG o JPG.
+\end{itemize}
+
+\section{Grafici da Python o MATLAB}
+
+I grafici fatti con Python o MATLAB si salvano direttamente in PDF e si includono come qualsiasi figura. Conviene crearli già della dimensione finale, con font simili a quelli del testo, e includerli senza ingrandirli troppo, così le scritte hanno la stessa grandezza in tutte le figure.
+
+\begin{lstlisting}[style=python]
+import matplotlib.pyplot as plt
+fig, ax = plt.subplots(figsize=(4.3, 3))   # pollici
+ax.plot(t, v, label="Misura")
+ax.set_xlabel("Tempo (µs)")
+ax.set_ylabel("Tensione (mV)")
+ax.legend()
+fig.savefig("images/transitorio.pdf", bbox_inches="tight")
+\end{lstlisting}
+
+\section{Sottofigure}
+
+Più figure affiancate, ciascuna con la sua lettera, si fanno con l'ambiente \texttt{subfigure}. Le larghezze, sommate, devono stare sotto \texttt{1\textbackslash linewidth}; \cs{hfill} le distribuisce.
+
+\begin{codice}
+\begin{figure}[t]
+    \centering
+    \begin{subfigure}[b]{0.48\linewidth}
+        \includegraphics[width=\linewidth]{images/bode.pdf}
+        \caption{Risposta in frequenza.}
+        \label{fig:bode}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\linewidth}
+        \includegraphics[width=\linewidth]{images/transitorio.pdf}
+        \caption{Risposta nel tempo.}
+        \label{fig:transitorio}
+    \end{subfigure}
+    \caption{Risposta del filtro al variare del tempo di picco.}
+    \label{fig:filtro}
+\end{figure}
+\end{codice}
+
+\begin{figure}[t]
+    \centering
+    \begin{subfigure}[b]{0.48\linewidth}
+        \includegraphics[width=\linewidth]{images/bode.pdf}
+        \caption{Risposta in frequenza.}
+        \label{fig:bode}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\linewidth}
+        \includegraphics[width=\linewidth]{images/transitorio.pdf}
+        \caption{Risposta nel tempo.}
+        \label{fig:transitorio}
+    \end{subfigure}
+    \caption{Risposta del filtro al variare del tempo di picco.}
+    \label{fig:filtro}
+\end{figure}
+
+\noindent Ci si può riferire alla figura intera (\cref{fig:filtro}) o a una sola parte (\cref{fig:bode}).
+
+\section{Immagini raster}
+
+Foto, mappe e schermate si includono allo stesso modo, in PNG o JPG. Serve una risoluzione di almeno 300 punti per pollice alla dimensione di stampa, altrimenti l'immagine appare sgranata. La \cref{fig:mappa} è un PNG.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.55\linewidth]{images/mappa.png}
+    \caption{Esempio di immagine raster (PNG): mappa di conteggi su un rivelatore.}
+    \label{fig:mappa}
+\end{figure}
+
+\section{Grafici dai dati con \texttt{pgfplots}}
+
+Il pacchetto \texttt{pgfplots} disegna grafici direttamente in \LaTeX{}, leggendo i dati da un file CSV. Il vantaggio è che font e dimensioni sono quelli del documento. Il file \texttt{data/risposta.csv} ha una riga di intestazione e tre colonne separate da virgole:
+
+\begin{codice}
+freq,simulato,misurato
+1000,7.581,7.788
+2154,14.25,14.74
+...
+\end{codice}
+
+\begin{codice}
+\begin{figure}[t]
+    \centering
+    \begin{tikzpicture}
+        \begin{semilogxaxis}[width=0.8\linewidth, height=6cm, grid=both,
+                xlabel={Frequenza (\si{\hertz})}, ylabel={Guadagno (\si{\deci\bel})},
+                legend pos=south west]
+            \addplot[blue, thick] table[x=freq, y=simulato, col sep=comma]{data/risposta.csv};
+            \addplot[red, only marks, mark=o] table[x=freq, y=misurato, col sep=comma]{data/risposta.csv};
+            \legend{Simulazione, Misura}
+        \end{semilogxaxis}
+    \end{tikzpicture}
+    \caption{Grafico disegnato da pgfplots a partire da un file CSV.}
+    \label{fig:pgfplots}
+\end{figure}
+\end{codice}
+
+\begin{figure}[t]
+    \centering
+    \begin{tikzpicture}
+        \begin{semilogxaxis}[width=0.8\linewidth, height=6cm, grid=both,
+                xlabel={Frequenza (\si{\hertz})}, ylabel={Guadagno (\si{\deci\bel})},
+                legend pos=south west]
+            \addplot[blue, thick] table[x=freq, y=simulato, col sep=comma]{data/risposta.csv};
+            \addplot[red, only marks, mark=o] table[x=freq, y=misurato, col sep=comma]{data/risposta.csv};
+            \legend{Simulazione, Misura}
+        \end{semilogxaxis}
+    \end{tikzpicture}
+    \caption{Grafico disegnato da \texttt{pgfplots} a partire da un file CSV.}
+    \label{fig:pgfplots}
+\end{figure}
+
+Si possono anche tracciare funzioni, senza file di dati:
+
+\begin{esempio}
+\begin{center}
+\begin{tikzpicture}
+    \begin{axis}[width=0.6\linewidth, height=4.5cm, domain=0:8, samples=100,
+            xlabel={$t/\tau$}, ylabel={$v(t)$}, grid=major]
+        \addplot[blue, thick] {(x/2)^2*exp(2*(1-x/2))};
+    \end{axis}
+\end{tikzpicture}
+\end{center}
+\end{esempio}
+
+\section{Schemi a blocchi con TikZ}
+
+TikZ disegna schemi a blocchi, diagrammi e figure geometriche. Si posizionano dei nodi e li si collega con frecce.
+
+\begin{esempio}
+\begin{center}
+\begin{tikzpicture}[node distance=1.2cm, >=Stealth,
+        blocco/.style={draw, minimum height=0.9cm, minimum width=1.6cm, align=center}]
+    \node[blocco] (riv) {Rivelatore};
+    \node[blocco, right=of riv] (csa) {CSA};
+    \node[blocco, right=of csa] (sh) {Shaper};
+    \node[blocco, right=of sh] (adc) {ADC};
+    \draw[->] (riv) -- (csa);
+    \draw[->] (csa) -- (sh);
+    \draw[->] (sh) -- (adc);
+\end{tikzpicture}
+\end{center}
+\end{esempio}
+
+\section{Schemi elettrici con \texttt{circuitikz}}
+
+Il pacchetto \texttt{circuitikz} disegna circuiti con i simboli standard. Ogni componente si traccia tra due punti; le coordinate sono in centimetri. La \cref{fig:csa} mostra un amplificatore di carica (\ac{CSA}).
+
+\begin{codice}
+\begin{figure}[t]
+    \centering
+    \begin{circuitikz}
+        \draw (0,0) node[op amp] (A) {};
+        \draw (A.-) -- ++(-1.5,0) coordinate (n);                        % nodo d'ingresso
+        \draw (n) to[C, l_=$C_\text{D}$, *-] ++(0,-2) node[ground] {};    % capacità del rivelatore
+        \draw (n) -- ++(-2.5,0) to[I, l_=$i_\text{D}$] ++(0,-2) node[ground] {};  % corrente del rivelatore
+        \draw (A.+) -| ++(-0.3,-0.7) node[ground] {};
+        \draw (n) -- ++(0,1.5) coordinate (f)                            % retroazione
+              to[C, l=$C_\text{F}$] (f -| A.out) -- (A.out);
+        \draw (A.out) to[short, *-o] ++(1,0) node[right] {$v_\text{out}$};
+    \end{circuitikz}
+    \caption{Amplificatore di carica collegato al rivelatore.}
+    \label{fig:csa}
+\end{figure}
+\end{codice}
+
+\begin{figure}[t]
+    \centering
+    \begin{circuitikz}
+        \draw (0,0) node[op amp] (A) {};
+        \draw (A.-) -- ++(-1.5,0) coordinate (n);                        % nodo d'ingresso
+        \draw (n) to[C, l_=$C_\text{D}$, *-] ++(0,-2) node[ground] {};    % capacità del rivelatore
+        \draw (n) -- ++(-2.5,0) to[I, l_=$i_\text{D}$] ++(0,-2) node[ground] {};  % corrente del rivelatore
+        \draw (A.+) -| ++(-0.3,-0.7) node[ground] {};
+        \draw (n) -- ++(0,1.5) coordinate (f)                            % retroazione
+              to[C, l=$C_\text{F}$] (f -| A.out) -- (A.out);
+        \draw (A.out) to[short, *-o] ++(1,0) node[right] {$v_\text{out}$};
+    \end{circuitikz}
+    \caption{Amplificatore di carica (\acs{CSA}) collegato al rivelatore.}
+    \label{fig:csa}
+\end{figure}
+
+\section{Quando le figure finiscono lontano}
+
+Se una figura finisce troppo lontano dal testo che la cita, di solito basta spostare l'ambiente \texttt{figure} un paragrafo prima nel codice. Con \texttt{[!t]} si chiede a \LaTeX{} di essere meno severo. L'opzione \texttt{[H]}, che blocca la figura esattamente dove sta nel codice, lascia spesso grandi spazi bianchi e nelle tesi è meglio evitarla.

@@ -1,63 +1,76 @@
-% Compile with pdflatex -> bibtex -> pdflatex * 2
+% =====================================================================
+%  FILE PRINCIPALE DELLA TESI
+%  Si compila questo file: latexmk thesis.tex (oppure il pulsante
+%  "Compila" di Overleaf, VS Code o TeXstudio).
+% =====================================================================
 
-\documentclass[12pt, a4paper, twoside, openright]{report}
-\usepackage[absolute,overlay]{textpos}
-\input{settings.tex}
+\documentclass[12pt, a4paper, twoside, openright]{book}
 
-% ============= Document ============= %
+% =====================================================================
+%  DATI DELLA TESI
+%  Modifica solo il testo tra le graffe. Questi dati compaiono nel
+%  frontespizio e nelle proprietà del PDF: non serve toccare altri file.
+% =====================================================================
+\newcommand{\Lingua}{italiano}  % italiano oppure inglese
+\newcommand{\Titolo}{Titolo della tesi\\su una o più righe}  % \\ va a capo
+\newcommand{\Candidato}{Nome Cognome}
+\newcommand{\Matricola}{123456}
+\newcommand{\Relatore}{Chiar.mo Prof. Nome Cognome}
+\newcommand{\Correlatore}{Dott. Nome Cognome}  % se non c'è: \newcommand{\Correlatore}{}
+\newcommand{\Dipartimento}{Dipartimento di Ingegneria e Scienze Applicate}
+\newcommand{\CorsoDiLaurea}{Corso di Laurea in Ingegneria Elettronica}
+\newcommand{\Classe}{L-8}
+\newcommand{\AnnoAccademico}{2025/2026}
+
+% Pacchetti, impaginazione e comandi personalizzati
+\input{settings}
+
+% =====================================================================
+%  DOCUMENTO
+% =====================================================================
 \begin{document}
 
-% =========== Titlepage =========== %
-% Uncomment the following line to use the title page with the standard UniBG title page (without logo)
-% \includepdf[pages=1]{titlepage/frontespizio_unibg.pdf}
+% ---------- Parte iniziale: numeri di pagina romani ----------
+\frontmatter
 
-% Uncomment the following line to use the title page with the standard UniBG title page (without logo)
-\input{titlepage/titlepage_EN_logo.tex}
+% Frontespizio con logo, generato dai dati qui sopra
+\input{titlepage/titlepage}
+% In alternativa il frontespizio ufficiale UniBG compilato in Word ed
+% esportato in PDF (commenta la riga sopra e togli il % qui sotto):
+% \includepdf{titlepage/frontespizio_unibg.pdf}
 
-\blankpage
-\blankpage
-\restoregeometry
-
-% ============== Table of Contents ============== %
-\cleardoublepage
-\pagenumbering{roman}
-
-% ToC
-\pagestyle{liststyle}
-\thispagestyle{plain}
+\input{chapters/abstract}
 \tableofcontents
-\cleardoublepage
-
-% LoF
-\pagestyle{liststyle}
-\thispagestyle{plain}
 \listoffigures
-\cleardoublepage
-
-% LoT
-\pagestyle{liststyle}
-\thispagestyle{plain}
 \listoftables
-\cleardoublepage
+\input{chapters/acronyms}
 
-\pagestyle{mainstyle}
-\pagenumbering{arabic}
+% ---------- Corpo della tesi: numeri di pagina arabi ----------
+\mainmatter
 
-% ============= Introduction ============= %
-\cleardoublepage
-\chapter*{Introduzione}
-\addcontentsline{toc}{chapter}{Introduzione}
-\markboth{Introduzione}{Introduzione}
+\unnumberedchapter{\NomeIntroduzione}
 \input{chapters/introduction}
 
-% ============= Chapters ============= %
-\input{chapters/chapter1}
+\input{chapters/01_getting_started}
+\input{chapters/02_text}
+\input{chapters/03_figures}
+\input{chapters/04_tables}
+\input{chapters/05_math}
+\input{chapters/06_references}
 
-% =========== Bibliography =========== %
-\cleardoublepage
-\pagestyle{liststyle}
-\thispagestyle{plain}
-\bibliographystyle{ieeetr}
+\unnumberedchapter{\NomeConclusioni}
+\input{chapters/conclusions}
+
+% ---------- Appendici: numerate A, B, ... ----------
+\appendix
+\input{chapters/appendix_cheatsheet}
+
+% ---------- Bibliografia ----------
+\backmatter
+\bibliographystyle{IEEEtran}
 \bibliography{references}
+
+% Ultima pagina con l'autore del template
+\input{titlepage/lastpage}
 
 \end{document}

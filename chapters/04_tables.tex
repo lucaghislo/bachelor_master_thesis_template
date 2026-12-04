@@ -1,0 +1,114 @@
+\chapter{Tabelle}\label{chap:tabelle}
+
+\section{Una tabella}
+
+Le tabelle si scrivono nell'ambiente \texttt{tabular} dentro un ambiente \texttt{table}, che come \texttt{figure} è flottante. Nelle tabelle la didascalia va \emph{sopra}.
+
+Le colonne si dichiarano con una lettera ciascuna: \texttt{l} allineata a sinistra, \texttt{c} al centro, \texttt{r} a destra. Nelle righe \texttt{\&} separa le celle e \texttt{\textbackslash\textbackslash} chiude la riga. Le linee orizzontali di \texttt{booktabs} (\cs{toprule}, \cs{midrule}, \cs{bottomrule}) danno un aspetto pulito; le linee verticali in una tesi non servono.
+
+\begin{codice}
+\begin{table}[t]
+    \centering
+    \caption{Tipo e dimensioni dei transistori.}
+    \label{tab:transistori}
+    \begin{tabular}{llcc}
+        \toprule
+        Dispositivo & Tipo     & $W$ (\si{\micro\meter}) & $L$ (\si{\micro\meter}) \\
+        \midrule
+        M1          & NMOS     & 5  & 0.5 \\
+        M2          & NMOS     & 5  & 0.5 \\
+        M3          & LVT PMOS & 20 & 0.2 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+\end{codice}
+
+\begin{table}[t]
+    \centering
+    \caption{Tipo e dimensioni dei transistori.}
+    \label{tab:transistori}
+    \begin{tabular}{llcc}
+        \toprule
+        Dispositivo & Tipo     & $W$ (\si{\micro\meter}) & $L$ (\si{\micro\meter}) \\
+        \midrule
+        M1          & NMOS     & 5  & 0.5 \\
+        M2          & NMOS     & 5  & 0.5 \\
+        M3          & LVT PMOS & 20 & 0.2 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\noindent Il risultato è la \cref{tab:transistori}.
+
+\section{Numeri allineati sulla virgola}
+
+Con la colonna \texttt{S} di \texttt{siunitx} i numeri si allineano sul separatore decimale e vengono scritti con la virgola o il punto secondo la lingua della tesi. Le intestazioni di una colonna \texttt{S} vanno tra graffe.
+
+\begin{esempio}
+\begin{center}
+\begin{tabular}{l S[table-format=3.2] S[table-format=1.3]}
+    \toprule
+    {Campione} & {Guadagno (\si{\milli\volt\per\femto\coulomb})} & {Rumore (\si{\milli\volt})} \\
+    \midrule
+    A & 51.3  & 0.82  \\
+    B & 120.75 & 1.105 \\
+    C & 8.4   & 0.091 \\
+    \bottomrule
+\end{tabular}
+\end{center}
+\end{esempio}
+
+\section{Celle unite}
+
+\cs{multicolumn}\texttt{\{n\}\{c\}\{testo\}} unisce \texttt{n} colonne, \cs{multirow}\texttt{\{n\}\{*\}\{testo\}} unisce \texttt{n} righe. \cs{cmidrule} traccia una linea solo sotto alcune colonne.
+
+\begin{esempio}
+\begin{center}
+\begin{tabular}{llcc}
+    \toprule
+    & & \multicolumn{2}{c}{Tempo di picco} \\
+    \cmidrule(lr){3-4}
+    Canale & Configurazione & \qty{0.5}{\micro\second} & \qty{2}{\micro\second} \\
+    \midrule
+    \multirow{2}{*}{1} & guadagno alto  & 120 & 95 \\
+                       & guadagno basso & 210 & 160 \\
+    \midrule
+    \multirow{2}{*}{2} & guadagno alto  & 118 & 97 \\
+                       & guadagno basso & 205 & 158 \\
+    \bottomrule
+\end{tabular}
+\end{center}
+\end{esempio}
+
+\section{Tabelle con testo lungo}
+
+Se una colonna contiene frasi, con \texttt{tabularx} la tabella prende tutta la larghezza della pagina e la colonna \texttt{X} va a capo da sola.
+
+\begin{esempio}
+\begin{tabularx}{\linewidth}{lX}
+    \toprule
+    Requisito & Descrizione \\
+    \midrule
+    Rumore & Inferiore a \qty{1}{\milli\volt} rms all'uscita, per ogni tempo di picco e con la capacità del rivelatore collegata. \\
+    Potenza & Al massimo \qty{10}{\milli\watt} per canale, compreso il buffer di uscita. \\
+    \bottomrule
+\end{tabularx}
+\end{esempio}
+
+\section{Tabelle su più pagine}
+
+Una tabella troppo lunga per una pagina si scrive con l'ambiente \texttt{longtable}, che la spezza da solo e ripete l'intestazione in cima a ogni pagina. Non va dentro \texttt{table}. La tabella dei comandi nell'\cref{app:comandi} è una \texttt{longtable}.
+
+\begin{codice}
+\begin{longtable}{ll}
+    \caption{Tabella su più pagine.}\label{tab:lunga} \\
+    \toprule
+    Colonna 1 & Colonna 2 \\
+    \midrule
+    \endhead          % intestazione ripetuta su ogni pagina
+    \bottomrule
+    \endlastfoot
+    a & b \\
+    c & d \\
+\end{longtable}
+\end{codice}

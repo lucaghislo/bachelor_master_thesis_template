@@ -1,0 +1,75 @@
+\chapter{Matematica e unità di misura}\label{chap:matematica}
+
+\section{Formule nel testo e formule a parte}
+
+Le formule nel testo vanno tra due \texttt{\$}: per esempio $V = R I$ oppure $f_0 = 1/(2\pi\tau)$. Le formule importanti vanno su una riga a parte nell'ambiente \texttt{equation}, che le numera.
+
+\begin{esempio}
+La funzione di trasferimento dello shaper è
+\begin{equation}
+    H(s) = \frac{A_0}{\tau_0} \frac{s}{s^2 + 2\xi_0 \omega_0 s + \omega_0^2},
+    \label{eq:shaper}
+\end{equation}
+dove $\omega_0$ è la pulsazione propria e $\xi_0$ lo smorzamento.
+\end{esempio}
+
+\noindent Le equazioni si citano con \cs{eqref}, che mette il numero tra parentesi: \enquote{dalla~\eqref{eq:shaper} si ricava\ldots}. La punteggiatura fa parte della frase e va scritta anche dopo le formule.
+
+\section{I simboli più comuni}
+
+\begin{esempio}
+Pedici e apici: $x_i$, $x^2$, $C_\text{F}$, $e^{-t/\tau}$.
+Lettere greche: $\alpha, \beta, \tau, \omega, \Omega, \Delta$.
+Frazioni e radici: $\frac{a}{b}$, $\sqrt{2}$, $\sqrt[3]{x}$.
+Operatori: $\sum_{i=1}^{N} x_i$, $\int_0^\infty f(t)\,dt$, $\lim_{x\to 0}$,
+$\partial V / \partial t$, $\le$, $\ge$, $\ne$, $\approx$, $\pm$, $\infty$.
+Vettori in grassetto: $\bm{E} = -\nabla V$.
+\end{esempio}
+
+\noindent Nei pedici che sono parole e non variabili, come la \enquote{F} di \enquote{feedback}, si usa \cs{text}: $C_\text{F}$ invece di $C_F$.
+
+\section{Più righe allineate}
+
+L'ambiente \texttt{align} mette più equazioni una sotto l'altra, allineate dove si scrive \texttt{\&}. \cs{nonumber} toglie il numero a una riga; \texttt{equation*} e \texttt{align*} non numerano niente.
+
+\begin{esempio}
+\begin{align}
+    \mathrm{ENC}^2 &= \mathrm{ENC}_\text{s}^2 + \mathrm{ENC}_\text{p}^2 + \mathrm{ENC}_\text{1/f}^2 \nonumber \\
+                   &= A_1 \frac{C^2}{t_p} + A_2\, t_p + A_3\, C^2 \label{eq:enc}
+\end{align}
+\end{esempio}
+
+\section{Sistemi e matrici}
+
+\begin{esempio}
+\begin{equation}
+    u(t) = \begin{cases}
+        0 & t < 0 \\
+        1 & t \ge 0
+    \end{cases}
+    \qquad
+    \bm{A} = \begin{pmatrix}
+        a_{11} & a_{12} \\
+        a_{21} & a_{22}
+    \end{pmatrix}
+\end{equation}
+\end{esempio}
+
+\section{Unità di misura con \texttt{siunitx}}
+
+I valori con unità di misura si scrivono con \cs{qty}\texttt{\{valore\}\{unità\}}. Il pacchetto mette lo spazio giusto tra numero e unità, usa il separatore decimale della lingua scelta e scrive le unità sempre allo stesso modo. Le unità da sole si scrivono con \cs{unit}, i numeri senza unità con \cs{num}.
+
+\begin{esempio}
+Una capacità di \qty{10}{\pico\farad}, una corrente di \qty{2.5}{\micro\ampere},
+un guadagno di \qty{50}{\milli\volt\per\femto\coulomb},
+una temperatura di \qty{-20}{\degreeCelsius}.
+Valori tra \qtyrange{0.2}{1.6}{\micro\second}, un numero grande \num{1.2e6},
+l'unità da sola: \unit{\kilo\electronvolt}.
+\end{esempio}
+
+\section{Formule chimiche}
+
+\begin{esempio}
+Acqua \ce{H2O}, anidride carbonica \ce{CO2}, la sorgente \ce{^{241}Am},
+la reazione \ce{2H2 + O2 -> 2H2O}.
+\end{esempio}

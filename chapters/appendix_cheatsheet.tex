@@ -1,0 +1,81 @@
+\chapter{Riepilogo dei comandi}\label{app:comandi}
+
+\section{Comandi principali}
+
+\begingroup
+\setstretch{1.15}
+\begin{longtable}{>{\ttfamily\raggedright}p{0.45\linewidth} >{\raggedright\arraybackslash}p{0.47\linewidth}}
+    \caption{I comandi usati più spesso in una tesi.}\label{tab:comandi} \\
+    \toprule
+    \normalfont Comando & Risultato \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \normalfont Comando & Risultato \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endlastfoot
+    \multicolumn{2}{l}{\textbf{Struttura}} \\
+    \textbackslash chapter\{Titolo\} & capitolo \\
+    \textbackslash section\{Titolo\} & sezione \\
+    \textbackslash subsection\{Titolo\} & sottosezione \\
+    \textbackslash unnumberedchapter\{Titolo\} & capitolo non numerato nell'indice \\
+    \textbackslash input\{chapters/file\} & include un file \\
+    \midrule
+    \multicolumn{2}{l}{\textbf{Testo}} \\
+    \textbackslash textbf\{...\} & \textbf{grassetto} \\
+    \textbackslash emph\{...\} & \emph{enfasi} \\
+    \textbackslash texttt\{...\} & \texttt{spaziatura fissa} \\
+    \textbackslash enquote\{...\} & \enquote{virgolette} \\
+    \textbackslash footnote\{...\} & nota a piè di pagina \\
+    \textbackslash todo\{...\} & nota nel margine \\
+    riga vuota & nuovo paragrafo \\
+    \% & commento \\
+    \textbackslash\%\ \textbackslash\&\ \textbackslash\_\ \textbackslash\# & \%\ \&\ \_\ \# \\
+    \midrule
+    \multicolumn{2}{l}{\textbf{Elenchi}} \\
+    itemize, enumerate, description & elenco puntato, numerato, descrittivo \\
+    \textbackslash item & voce dell'elenco \\
+    \midrule
+    \multicolumn{2}{l}{\textbf{Figure e tabelle}} \\
+    figure, table & oggetti flottanti \\
+    \textbackslash includegraphics\{file\} & immagine \\
+    {[}width=0.8\textbackslash linewidth{]} & opzione: larghezza dell'immagine \\
+    subfigure & sottofigura \\
+    \textbackslash caption\{...\} & didascalia \\
+    tabular\{lcr\} & tabella, colonne sinistra, centro, destra \\
+    \& \quad \textbackslash\textbackslash & separa celle, chiude riga \\
+    \textbackslash toprule, \textbackslash midrule, \textbackslash bottomrule & linee della tabella \\
+    \textbackslash multicolumn, \textbackslash multirow & celle unite \\
+    \midrule
+    \multicolumn{2}{l}{\textbf{Matematica}} \\
+    \$...\$ & formula nel testo \\
+    equation, align & formule numerate \\
+    x\_i \quad x\textasciicircum 2 & $x_i$ \quad $x^2$ \\
+    \textbackslash frac\{a\}\{b\} \quad \textbackslash sqrt\{x\} & $\frac{a}{b}$ \quad $\sqrt{x}$ \\
+    \textbackslash alpha \quad \textbackslash omega \quad \textbackslash Delta & $\alpha$ \quad $\omega$ \quad $\Delta$ \\
+    \textbackslash qty\{10\}\{\textbackslash pico\textbackslash farad\} & \qty{10}{\pico\farad} \\
+    \textbackslash ce\{H2O\} & \ce{H2O} \\
+    \midrule
+    \multicolumn{2}{l}{\textbf{Riferimenti}} \\
+    \textbackslash label\{fig:nome\} & etichetta \\
+    \textbackslash cref\{fig:nome\} & \enquote{Figura 3.1} \\
+    \textbackslash eqref\{eq:nome\} & \enquote{(5.1)} \\
+    \textbackslash cite\{chiave\} & citazione \\
+    \textbackslash ac\{SIGLA\} & acronimo \\
+    \textbackslash url\{...\}, \textbackslash href\{...\}\{testo\} & collegamenti \\
+\end{longtable}
+\endgroup
+
+\section{Errori frequenti}
+
+\begin{description}
+    \item[Missing \$ inserted] C'è un carattere matematico (\texttt{\_} o \texttt{\textasciicircum}) fuori da una formula. Nel testo si scrive \texttt{\textbackslash\_}, oppure si mette la formula tra \texttt{\$}.
+    \item[Undefined control sequence] Il comando è scritto male, oppure appartiene a un pacchetto non caricato.
+    \item[File not found] Il nome o il percorso del file è sbagliato. Attenzione alle maiuscole e agli spazi nei nomi dei file: meglio evitarli.
+    \item[Missing \} inserted, Runaway argument] Una graffa aperta non è stata chiusa.
+    \item[\textbackslash begin\{...\} ended by \textbackslash end\{...\}] Un ambiente è stato chiuso con il nome sbagliato o non è stato chiuso.
+    \item[?? nel PDF] Un riferimento o una citazione non trova l'etichetta: controlla il nome e ricompila.
+    \item[Overfull hbox] Una riga esce dal margine, spesso per un indirizzo web o una parola lunga. Non è un errore bloccante, ma va controllato nel PDF.
+\end{description}

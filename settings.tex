@@ -1,131 +1,160 @@
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage[italian]{babel}
+% =====================================================================
+%  IMPOSTAZIONI: pacchetti, impaginazione, intestazioni.
+%  Di solito non serve modificare questo file.
+% =====================================================================
+
+% ================= Lingua =================
+% La lingua si sceglie con \Lingua in thesis.tex. Cambia la sillabazione,
+% i nomi automatici (Figura/Figure, Indice/Contents, ...), il separatore
+% decimale e le voci fisse del frontespizio.
 \usepackage{etoolbox}
-\usepackage{longtable}
-\usepackage[nottoc,notlof,notlot]{tocbibind}
+\newif\ifinglese
+\ifdefstring{\Lingua}{inglese}{\inglesetrue}{}
+\ifinglese
+  \usepackage[english]{babel}
+  \PassOptionsToPackage{english}{cleveref}
+  \newcommand{\NomeIntroduzione}{Introduction}
+  \newcommand{\NomeConclusioni}{Conclusions}
+  \newcommand{\NomeSommario}{Abstract}
+  \newcommand{\NomeAcronimi}{Acronyms}
+  \newcommand{\NomeUniversita}{University of Bergamo}
+  \newcommand{\NomeClasse}{Degree class}
+  \newcommand{\NomeCandidato}{Candidate}
+  \newcommand{\NomeMatricola}{Student ID:}
+  \newcommand{\NomeRelatore}{Advisor}
+  \newcommand{\NomeCorrelatore}{Co-advisor}
+  \newcommand{\NomeAnnoAccademico}{Academic Year}
+  \newcommand{\NomeTemplate}{This thesis was typeset in \LaTeX{} with the template by}
+\else
+  \usepackage[italian]{babel}
+  \PassOptionsToPackage{italian}{cleveref}
+  \newcommand{\NomeIntroduzione}{Introduzione}
+  \newcommand{\NomeConclusioni}{Conclusioni}
+  \newcommand{\NomeSommario}{Sommario}
+  \newcommand{\NomeAcronimi}{Acronimi}
+  \newcommand{\NomeUniversita}{Università degli Studi di Bergamo}
+  \newcommand{\NomeClasse}{Classe}
+  \newcommand{\NomeCandidato}{Candidato}
+  \newcommand{\NomeMatricola}{Matricola n.}
+  \newcommand{\NomeRelatore}{Relatore}
+  \newcommand{\NomeCorrelatore}{Correlatore}
+  \newcommand{\NomeAnnoAccademico}{Anno Accademico}
+  \newcommand{\NomeTemplate}{Tesi composta in \LaTeX{} con il template realizzato da}
+\fi
 
-% ================= Page layout =================
-\usepackage{geometry}
-\geometry{
-	a4paper,
-	left=3cm,
-	right=3cm,
-	top=3cm,
-	bottom=3cm,
-	heightrounded
-}
+% ================= Font =================
+\usepackage[T1]{fontenc}
+\usepackage{csquotes}        % virgolette con \enquote{...}
+\usepackage{newtxtext}       % testo in Times
+\usepackage{amsmath}         % matematica (prima di newtxmath)
+\usepackage{newtxmath}       % matematica in Times
+\usepackage{bm}              % simboli in grassetto: \bm{x}
 
-% ================= Line spacing =================
+% ================= Pagina =================
+\usepackage[a4paper, margin=3cm, heightrounded]{geometry}
 \usepackage{setspace}
-\setstretch{1.5}
+\setstretch{1.5}             % interlinea
+\raggedbottom                % pagine non stirate in verticale
+\setcounter{secnumdepth}{3}  % numera fino alle subsubsection
+\setcounter{tocdepth}{2}     % indice fino alle subsection
 
-% ================= ToC / numbering depth =================
-\setcounter{secnumdepth}{3}
-\setcounter{tocdepth}{3}
-
-% ================= Graphics / Figures =================
-\usepackage{graphicx}
-\usepackage{float}
+% ================= Figure e grafici =================
+\usepackage{graphicx}        % \includegraphics
 \usepackage{caption}
-\usepackage{subcaption}
-
-% ================= Misc =================
-\usepackage{lipsum}
-\usepackage{afterpage}
-\usepackage{newtxtext,newtxmath}  
-\usepackage{enumerate}
+\usepackage[labelformat=parens, labelsep=quad]{subcaption}  % sottofigure
+\captionsetup{labelfont=bf, labelsep=quad, justification=justified, singlelinecheck=false}
 \usepackage{xcolor}
-\usepackage{fancyvrb}
-\usepackage{pdfpages}
-\usepackage{subfiles}
+\usepackage{tikz}            % disegni
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage{pgfplots}        % grafici da dati
+\pgfplotsset{compat=1.18}
+\usepackage[european, straightvoltages]{circuitikz}  % schemi elettrici
 
-% ================= Appendix =================
-\usepackage[toc,page]{appendix}
-\addto\captionsitalian{%
-   \renewcommand{\appendixtocname}{Appendici}%
-   \renewcommand{\appendixpagename}{Appendici}%
-}
+% ================= Tabelle =================
+\usepackage{booktabs}        % linee \toprule, \midrule, \bottomrule
+\usepackage{multirow}        % celle su più righe
+\usepackage{makecell}        % a capo nelle celle
+\usepackage{tabularx}        % tabelle larghe quanto il testo
+\usepackage{longtable}       % tabelle su più pagine
 
-% ================= Math / Tables / Units =================
-\usepackage{amsfonts}
-\usepackage{amsmath}
-\usepackage{xfrac}
-\usepackage{rsfso}
-\usepackage{booktabs}
-\usepackage{makecell}
-\usepackage{multirow}
-\usepackage{siunitx}
+% ================= Unità di misura e chimica =================
+\usepackage{siunitx}         % \qty{10}{\milli\volt}
+\sisetup{per-mode=symbol}    % mV/fC invece di mV fC^-1
+\ifinglese\else\sisetup{output-decimal-marker={,}}\fi  % virgola decimale in italiano
+\usepackage[version=4]{mhchem}       % formule chimiche: \ce{H2O}
 
-% ================= Hyperlinks =================
-\usepackage[hidelinks]{hyperref}
+% ================= Codice, acronimi, note =================
+\usepackage{listings}        % codice sorgente
+\usepackage[printonlyused]{acronym}  % elenco acronimi, \ac{...}
+\usepackage[textsize=footnotesize, colorinlistoftodos]{todonotes}  % \todo{...}; per la versione finale: [disable]
+\setlength{\marginparwidth}{2.5cm}
 
-% ================= Utilities =================
-% Roman number
-\makeatletter
-\newcommand*{\rom}[1]{\expandafter\@slowromancap\romannumeral #1@}
-\makeatother
+% ================= Altro =================
+\usepackage{pdfpages}        % inserire pagine PDF (frontespizio ufficiale)
+\usepackage{lipsum}          % testo segnaposto, da togliere a fine lavoro
+\usepackage[nottoc]{tocbibind}  % bibliografia ed elenchi nell'indice
 
-% Completely blank page (doesn't advance page counter)
-\newcommand\blankpage{%
-    \null
-    \thispagestyle{empty}%
-    \addtocounter{page}{-1}%
-    \newpage
-}
+% ================= Stile del codice =================
+\lstdefinestyle{base}{%
+  basicstyle=\ttfamily\footnotesize, columns=fullflexible, keepspaces,
+  breaklines, showstringspaces=false,
+  commentstyle=\color{gray}\itshape, keywordstyle=\color{blue!60!black},
+  stringstyle=\color{red!60!black},
+  literate={à}{{\`a}}1 {è}{{\`e}}1 {é}{{\'e}}1 {ì}{{\`i}}1 {ò}{{\`o}}1 {ù}{{\`u}}1
+           {È}{{\`E}}1 {°}{{\textdegree}}1 {µ}{{\textmu}}1}
+\lstdefinestyle{latex}{style=base, language=[LaTeX]TeX, texcsstyle=*\color{blue!60!black}}
+\lstdefinestyle{python}{style=base, language=Python}
+\lstset{style=base}
 
-% ================= Headers / Footers =================
+% ================= Intestazioni e piè di pagina =================
 \usepackage{fancyhdr}
-\usepackage{emptypage}
+\usepackage{emptypage}       % pagine bianche senza intestazione
 \setlength{\headheight}{15pt}
 
 \makeatletter
 \renewcommand{\chaptermark}[1]{%
-  \markboth{\chaptername\ \thechapter\quad #1}{}%
-}
-\renewcommand{\sectionmark}[1]{%
-  \markright{\thesection\quad #1}%
-}
+  \markboth{\if@mainmatter\@chapapp\ \thechapter\quad\fi #1}{\if@mainmatter\@chapapp\ \thechapter\quad\fi #1}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
 \makeatother
 
-% ---------- NORMAL pages: header text + header rule ----------
-\fancypagestyle{mainstyle}{%
-  \fancyhf{}
-  \fancyhead[LE]{\nouppercase{\leftmark}}   % even pages: chapter on LEFT
-  \fancyhead[RO]{\nouppercase{\rightmark}}  % odd pages: section on RIGHT
-  \fancyfoot[CO,CE]{\thepage}
-  \renewcommand{\headrulewidth}{0.4pt}      % line ON
-  \renewcommand{\footrulewidth}{0.4pt}
-}
-\pagestyle{mainstyle}
-
-% ---------- First page of numbered chapters: NO header rule ----------
-\fancypagestyle{chapterstyle}{%
-  \fancyhf{}
+\fancypagestyle{fancy}{%
+  \fancyhf{}%
   \fancyhead[LE]{\nouppercase{\leftmark}}
   \fancyhead[RO]{\nouppercase{\rightmark}}
-  \fancyfoot[CO,CE]{\thepage}
-  \renewcommand{\headrulewidth}{0pt}        % line OFF only here
-  \renewcommand{\footrulewidth}{0.4pt}
-}
-
-% Apply chapterstyle only to numbered chapters (\chapter, not \chapter*)
-\makeatletter
-\pretocmd{\@chapter}{\thispagestyle{chapterstyle}}{}{}
-\makeatother
-
-% --- First page of special lists (ToC/LoF/LoT/Bib): no header at all ---
-\fancypagestyle{plain}{%
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+  \renewcommand{\footrulewidth}{0.4pt}}
+\fancypagestyle{plain}{%      prima pagina di ogni capitolo
   \fancyhf{}%
-  \fancyfoot[CO,CE]{\thepage}%
-  \renewcommand{\headrulewidth}{0pt}% no header rule
-  \renewcommand{\footrulewidth}{0.4pt}%
-}
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0.4pt}}
+\pagestyle{fancy}
 
-% --- Following pages of special lists: header empty BUT keep the rule ---
-\fancypagestyle{liststyle}{%
-  \fancyhf{}%
-  \fancyfoot[CO,CE]{\thepage}%
-  \renewcommand{\headrulewidth}{0.4pt}% header rule only
-  \renewcommand{\footrulewidth}{0.4pt}%
-}
+% Capitolo non numerato ma presente nell'indice e nell'intestazione
+\newcommand{\unnumberedchapter}[1]{%
+  \cleardoublepage\phantomsection
+  \addcontentsline{toc}{chapter}{#1}%
+  \chapter*{#1}\markboth{#1}{#1}}
+
+% ================= Collegamenti (da caricare per ultimi) =================
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise, noabbrev, nameinlink]{cleveref}  % \cref{...}: Figura 1.1, Tabella 2.3, ...
+\pdfstringdefDisableCommands{\def\\{ }}
+\hypersetup{pdftitle={\Titolo}, pdfauthor={\Candidato}}
+
+% =====================================================================
+%  SOLO PER LA GUIDA: riquadri con codice e risultato.
+%  Quando scrivi la tua tesi puoi cancellare da qui alla fine del file.
+% =====================================================================
+\usepackage[most]{tcolorbox}
+\tcbset{guida/.style={enhanced, breakable, colback=gray!4, colframe=gray!45,
+  boxrule=0.5pt, arc=1mm, left=2mm, right=2mm,
+  segmentation style={dashed, gray!60},
+  before upper={\setstretch{1}}, before lower={\setstretch{1.2}}}}
+% Codice sopra, risultato sotto
+\newtcblisting{esempio}{guida, listing and text, listing options={style=latex}}
+% Solo codice
+\newtcblisting{codice}{guida, listing only, listing options={style=latex}}
+% Nome di un comando nel testo: \cs{section} scrive \section
+\newcommand{\cs}[1]{\texttt{\textbackslash#1}}
