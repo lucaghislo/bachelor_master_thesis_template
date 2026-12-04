@@ -22,7 +22,7 @@ Template per tesi triennali e magistrali all'Università degli Studi di Bergamo,
 ├── chapters/         # un file per capitolo, sommario, acronimi, appendice
 ├── images/           # figure e logo UniBG (images/extra/)
 ├── data/             # dati CSV per i grafici pgfplots
-└── titlepage/        # frontespizio generato e frontespizio ufficiale UniBG (Word e PDF)
+└── titlepage/        # frontespizio, frontespizio ufficiale UniBG, ultima pagina con il logo del Microlab
 ```
 
 ## Come si usa
@@ -41,3 +41,7 @@ La lingua si sceglie con una riga in `thesis.tex`:
 ```
 
 Cambiano la sillabazione, i nomi automatici (Figura/Figure, Indice/Contents, Capitolo/Chapter), i riferimenti di `\cref`, il separatore decimale dei numeri, le voci del frontespizio e i titoli di introduzione, conclusioni, sommario e acronimi.
+
+## Autore
+
+Template realizzato da Luca Ghislotti (Microlab, Università degli Studi di Bergamo, luca.ghislotti@unibg.it). L'ultima pagina di ogni tesi riporta il logo del Microlab e questo riferimento.
